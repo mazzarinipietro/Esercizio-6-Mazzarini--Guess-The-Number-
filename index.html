@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esercizio 6 Mazzarini (Guess The Number)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+    <script defer src="js/main.js"></script>
+</head>
+
+
+<body>
+    <!--BodyBlurSection-->
+    <section>
+        <div id="innerBodyBlur" class="bodyBlur">
+        </div>
+    </section>
+
+    <!--PopUp Section-->
+    <section>
+        <div id="innerResultDiv" class="resultDiv">
+            <img id="innerResultDivImg" src="">
+        </div>
+    </section>
+
+    <div id="webSite">
+        <!--Hero Section-->
+        <section>
+            <div class="hero">
+                <div>
+                    <h1>Number Guessing Game</h1>
+                </div>
+                <div id="innerDropdown" class="dropdown">
+                    <div>
+                        <div id="innerArrow" class="arrow"></div>
+                        <p>Istruzioni</p>
+                    </div>
+                    <div>
+                        <p id="innerDropdownText" class="dropdownText">Il Computer genera un numero casuale compreso tra
+                            <span id="innerMinNumber"></span> e <span id="innerMaxNumber"></span>. Tu dovrai
+                            indovinarlo. Hai a disposizione
+                        </p>
+                    </div>
+                    <div class="text-center">
+                        <button id="innerPlayButton" class="playButton">GIOCA</button>
+                        <p id="innerEndGameText" class="endGameText"><strong>Per continuare clicca il pulsante "Gioca
+                                ancora"</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--Main Section-->
+        <section>
+            <div id="innerMain" class="main">
+                <div>
+                    <form id="submitThrower">
+                        <input type="number" placeholder="numero" id="innerInput">
+                        <button class="checkButton">Check</button>
+                    </form>
+                </div>
+
+                <div class="infoDiv row justify-content-around w-100 text-center mt-4">
+                    <div class="col-md-4 col-sm-12">
+                        <p>Tentativi Rimasti</p>
+                        <i class="bi bi-joystick"></i>
+                        <p id="innerRemainingAttemps"></p>
+                    </div>
+                    <div class="col-md-4 col-sm-12">
+                        <p>Suggerimenti</p>
+                        <i class="bi bi-info-square"></i>
+                        <p id="innerSuggestionText" class="suggestionText"></p>
+
+                        <div class="accuracyIndicator">
+                            <div id="innerAccuracyIndicator">
+                                <p>N</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-12">
+                        <p>Numeri Inseriti</p>
+                        <i class="bi bi-pencil-square"></i>
+                        <div>
+                            <p id="innerUsedNumbers" class="usedNumbers"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>
