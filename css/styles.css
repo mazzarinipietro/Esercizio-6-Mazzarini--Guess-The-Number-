@@ -1,11 +1,55 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 
+:root {
+    /* Neutrali */
+    --color-white: white;
+    --color-black: black;
+    --color-grey: grey;
+
+    /* Stati (testo) */
+    --color-danger: red;
+    --color-warning: orange;
+    --color-success: green;
+
+    /* Pannelli (hero / main) */
+    --color-panel: rgba(111, 165, 188, 0.8);
+    --color-panel-win: rgba(140, 188, 111, 0.8);
+    --color-panel-lose: rgba(188, 111, 111, 0.8);
+    --color-panel-error: rgba(188, 142, 111, 0.8);
+    --color-panel-border: var(--color-black);
+
+    /* Overlay e ombre */
+    --color-overlay: rgba(122, 117, 117, 0.778);
+    --color-shadow-popup: rgba(0, 0, 0, 0.20);
+    --color-shadow-panel: rgba(0, 0, 0, 0.15);
+
+    /* Pulsante GIOCA */
+    --color-play-bg: rgb(185, 82, 68);
+    --color-play-bg-hover: rgb(137, 42, 30);
+    --color-play-text: var(--color-white);
+
+    /* Pulsante Check */
+    --color-check-bg: rgb(142, 176, 161);
+    --color-check-bg-hover: rgb(96, 141, 121);
+    --color-check-text: var(--color-black);
+
+    /* Bordo pulsanti */
+    --color-button-border: var(--color-white);
+
+    /* Indicatore di precisione */
+    --color-accuracy-fill: rgb(221, 136, 17);
+    --color-accuracy-empty: var(--color-white);
+    --color-accuracy-error-text: var(--color-danger);
+
+    /* Testo fine partita */
+    --color-endgame-text: var(--color-danger);
+
+    /* Separatore mobile */
+    --color-divider: var(--color-grey);
+}
+
 body {
-    background-image: url(../images/Background\ Landscape.png);
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+    background: url(../images/Background\ Landscape.png) center / cover no-repeat fixed;
     font-family: "Bebas Neue", sans-serif;
     font-weight: 400;
     font-style: normal;
@@ -14,11 +58,9 @@ body {
 /* BodyBlur Section */
 .bodyBlur {
     display: none;
-    position: absolute;
-    width: 100%;
-    height: 100vh;
-    margin-top: -3rem;
-    background-color: rgba(122, 117, 117, 0.778);
+    position: fixed;
+    inset: 0;
+    background-color: var(--color-overlay);
 }
 
 /* PopUp Section */
@@ -30,7 +72,7 @@ body {
     margin: 22vh 0 0 25%;
     overflow: hidden;
     border-radius: 2.5rem;
-    box-shadow: 6px 6px 18px rgba(0, 0, 0, 0.20);
+    box-shadow: 6px 6px 18px var(--color-shadow-popup);
 }
 
 .resultDiv img {
@@ -46,10 +88,10 @@ body {
     align-items: center;
     margin: 3rem 2rem 0 2rem;
     padding: 3rem;
-    border: 3px solid black;
+    border: 3px solid var(--color-panel-border);
     border-radius: 2rem;
-    background-color: rgba(111, 165, 188, 0.8);
-    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.15);
+    background-color: var(--color-panel);
+    box-shadow: 5px 5px 20px var(--color-shadow-panel);
     font-size: 1.5rem;
 }
 
@@ -57,18 +99,18 @@ body {
     letter-spacing: 0.5rem;
 }
 
-.dropdown {
+.instructionDropdown {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.5rem;
 }
 
-.dropdown>div:first-of-type {
+.instructionDropdown>div:first-of-type {
     display: flex;
 }
 
-.dropdown p {
+.instructionDropdown p {
     font-size: 1rem;
 }
 
@@ -83,34 +125,34 @@ body {
     user-select: none;
 }
 
-.arrow.dropdown {
+.arrow.instructionDropdown {
     background-image: url(../images/arrow-down-circle-fill.svg);
 }
 
-.dropdownText {
+.instructionDropdownText {
     display: none;
 }
 
 .playButton,
 .checkButton {
-    border-color: white;
+    border-color: var(--color-button-border);
     border-radius: 0.7rem;
     transition: all 0.2s;
 }
 
 .playButton {
-    background-color: rgb(185, 82, 68);
-    color: white;
+    background-color: var(--color-play-bg);
+    color: var(--color-play-text);
 }
 
 .playButton:hover {
-    background-color: rgb(137, 42, 30);
+    background-color: var(--color-play-bg-hover);
 }
 
 .endGameText {
     display: none;
     margin-top: 1rem;
-    color: red;
+    color: var(--color-endgame-text);
 }
 
 /* Main Section */
@@ -130,12 +172,12 @@ body {
 }
 
 .checkButton {
-    background-color: rgb(142, 176, 161);
-    color: black;
+    background-color: var(--color-check-bg);
+    color: var(--color-check-text);
 }
 
 .checkButton:hover {
-    background-color: rgb(96, 141, 121);
+    background-color: var(--color-check-bg-hover);
 }
 
 .suggestionText {
@@ -143,7 +185,6 @@ body {
 }
 
 .accuracyIndicator {
-    --accuracy: ;
     display: flex;
     justify-content: center;
     gap: 1rem;
@@ -154,10 +195,10 @@ body {
     width: 10rem;
     height: 2rem;
     border-radius: 2rem;
-    background: linear-gradient(to right, rgb(221, 136, 17) var(--accuracy, 0%), white var(--accuracy, 0%));
+    background: linear-gradient(to right, var(--color-accuracy-fill) var(--accuracy, 0%), var(--color-accuracy-empty) var(--accuracy, 0%));
 }
 
-/* State classes (added by JavaScript) */
+/* State classes (added by JS) */
 .popUp {
     display: block !important;
 }
@@ -167,36 +208,32 @@ body {
 }
 
 .win {
-    color: green;
+    color: var(--color-success);
 }
 
 .lose {
-    color: red;
+    color: var(--color-danger);
 }
 
 .error {
-    color: orange;
+    color: var(--color-warning);
 }
 
 .mainLose {
-    background-color: rgba(188, 111, 111, 0.8);
+    background-color: var(--color-panel-lose);
 }
 
 .mainWin {
-    background-color: rgba(140, 188, 111, 0.8);
+    background-color: var(--color-panel-win);
 }
 
 .mainError {
-    background-color: rgba(188, 142, 111, 0.8);
-}
-
-.mainStandard {
-    background-color: rgba(111, 165, 188, 0.8);
+    background-color: var(--color-panel-error);
 }
 
 .accuracyIndicatorError {
-    background: white !important;
-    color: red;
+    background: var(--color-accuracy-empty) !important;
+    color: var(--color-accuracy-error-text);
 }
 
 .endGame {}
@@ -225,20 +262,20 @@ body {
     }
 }
 
-@media (max-width: 452.9px) {
+@media (max-width: 453px) {
     .checkButton {
         margin-top: 1rem;
     }
 }
 
 @media (max-width: 768px) {
-    .infoDiv>div:not(.infoDiv>div:last-child)::after {
+    .infoDiv>div:not(:last-child)::after {
         content: "";
         display: block;
         width: 50%;
         height: 0.8px;
         margin-left: 25%;
-        background: grey;
+        background: var(--color-divider);
     }
 
     .infoDiv>div:not(.infoDiv>div:first-child)::after {

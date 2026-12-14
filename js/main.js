@@ -1,36 +1,34 @@
 //Inner HTML variables
-let innerBodyBlur = document.querySelector("#innerBodyBlur");
-let innerResultDiv = document.querySelector("#innerResultDiv");
-let innerResultDivImg = document.querySelector("#innerResultDivImg");
-let webSite = document.querySelector("#webSite");
-let innerArrow = document.querySelector("#innerArrow");
-let innerDropdownText = document.querySelector("#innerDropdownText");
-let innerPlayButton = document.querySelector("#innerPlayButton");
-let innerMain = document.querySelector("#innerMain");
-let submitThrower = document.querySelector("#submitThrower");
-let innerRemainingAttemps = document.querySelector("#innerRemainingAttemps");
-let innerSuggestionText = document.querySelector("#innerSuggestionText");
-let innerAccuracyIndicator = document.querySelector("#innerAccuracyIndicator");
+const innerBodyBlur = document.querySelector("#innerBodyBlur");
+const innerResultDiv = document.querySelector("#innerResultDiv");
+const innerResultDivImg = document.querySelector("#innerResultDivImg");
+const webSite = document.querySelector("#webSite");
+const innerArrow = document.querySelector("#innerArrow");
+const innerInstructionDropdownText = document.querySelector("#innerInstructionDropdownText");
+const innerPlayButton = document.querySelector("#innerPlayButton");
+const innerMain = document.querySelector("#innerMain");
+const submitThrower = document.querySelector("#submitThrower");
+const innerInput = document.querySelector("#innerInput");
+const innerUsedNumbers = document.querySelector("#innerUsedNumbers");
+const innerRemainingAttemps = document.querySelector("#innerRemainingAttemps");
+const innerSuggestionText = document.querySelector("#innerSuggestionText");
+const innerAccuracyIndicator = document.querySelector("#innerAccuracyIndicator");
 
 //Changeable Values
-let minNumber = 0;
-let maxNumber = 100;
-let Attemps = 7;
+const minNumber = 0;
+const maxNumber = 100;
+const Attemps = 7;
 
 //JS variables
-let dropDownStatus = false;
+const usedNumbers = [];
 let generatedNumber;
 let inputNumber;
 let counter = 0;
-let usedNumbers = [];
 
-//CSS Applied Variable
-let JSaccuracy;
-
-innerDropdownText.innerHTML += Attemps + " tentativi.";
+innerInstructionDropdownText.innerHTML += Attemps + " tentativi.";
 document.querySelector("#innerMinNumber").innerHTML = minNumber;
 document.querySelector("#innerMaxNumber").innerHTML = maxNumber;
-document.querySelector("#innerInput").value = 0;
+innerInput.value = 0;
 innerRemainingAttemps.innerHTML = Attemps;
 
 function showResult(outcome) {
@@ -38,14 +36,14 @@ function showResult(outcome) {
         innerResultDivImg.src = "/images/LoseBackground.png";
         endGameAdder();
         innerMain.classList.add("mainLose");
-        innerRemainingAttemps.style.color = "red";
+        innerRemainingAttemps.classList.add("lose");
         innerSuggestionText.innerHTML = "hai perso!";
         innerSuggestionText.classList.add("lose");
     } else if (outcome == "win") {
         innerResultDivImg.src = "/images/WinBackground.png";
         endGameAdder();
         innerMain.classList.add("mainWin");
-        innerRemainingAttemps.style.color = "green";
+        innerRemainingAttemps.classList.add("win");
         innerSuggestionText.innerHTML = "hai vinto!";
         innerSuggestionText.classList.add("win");
     } else {
@@ -63,28 +61,20 @@ function showResult(outcome) {
     }, 2500);
 }
 
-function dropdownManager() {
-    innerArrow.classList.toggle("dropdown");
-    innerDropdownText.classList.toggle("popUp");
-}
-
-innerArrow.addEventListener("click", () => dropdownManager());
-
-function gameStart() {
-    generatedNumber = Math.round(Math.random() * (maxNumber - minNumber) + minNumber);
-}
+innerArrow.addEventListener("click", () => {
+    innerArrow.classList.toggle("instructionDropdown");
+    innerInstructionDropdownText.classList.toggle("popUp");
+});
 
 innerPlayButton.addEventListener("click", () => {
     if (innerPlayButton.classList.contains("endGame")) {
         window.location.reload();
         return;
     }
-    if (dropDownStatus === true) {
-        return;
-    }
-    dropDownStatus = true;
-    playSection();
-    gameStart();
+    // La partita e' gia iniziata: la classe opacity1 la segnala
+    if (innerMain.classList.contains("opacity1")) return;
+    innerMain.classList.add("opacity1");
+    generatedNumber = Math.round(Math.random() * (maxNumber - minNumber) + minNumber);
     console.log("Il numero randomico è: " + generatedNumber);
 });
 
@@ -94,59 +84,47 @@ function endGameAdder() {
     submitThrower.classList.add("endGame");
 }
 
-function endGame() {
+submitThrower.addEventListener("submit", (e) => {
+    e.preventDefault();
     if (submitThrower.classList.contains("endGame")) {
         document.querySelector("#innerEndGameText").classList.add("popUp");
         return;
     }
-}
-
-function playSection() {
-    innerMain.classList.add("opacity1");
-}
-
-submitThrower.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (submitThrower.classList.contains("endGame")) {
-        endGame();
-        return;
-    }
-    inputNumber = parseInt(document.querySelector("#innerInput").value);
-    if (inputNumberManager() == -1) return;
+    inputNumber = parseInt(innerInput.value);
+    if (!inputNumberManager()) return;
     accuracyPropertyManager();
     counter += 1;
     innerRemainingAttemps.innerHTML = Attemps - counter;
 });
 
+// Ritorna false se il tentativo non e' valido (non viene conteggiato)
 function inputNumberManager() {
     if (counter + 1 > Attemps) {
         showResult("lose");
-        return -1;
+        return false;
     }
 
     innerSuggestionText.classList.add("popUp");
+    innerMain.classList.remove("mainError");
+    innerSuggestionText.classList.remove("error");
 
     if (usedNumbers.includes(inputNumber)) {
         innerMain.classList.add("mainError");
-        innerSuggestionText.innerHTML = "Il numero inserito <strong>gia presente ! </strong>";
+        innerSuggestionText.innerHTML = "Il numero inserito e <strong>gia presente ! </strong>";
         innerSuggestionText.classList.add("error");
         innerAccuracyIndicator.classList.add("accuracyIndicatorError");
-
-        document.querySelector("#innerUsedNumbers").innerHTML = usedNumbers.map((n) => `<span class="${n === inputNumber ? "lose" : ""}">${n}</span>`).join(" - ");
-
-        return -1;
+        innerUsedNumbers.innerHTML = usedNumbers.map((n) => `<span class="${n === inputNumber ? "lose" : ""}">${n}</span>`).join(" - ");
+        return false;
     }
 
-    document.querySelectorAll("#innerUsedNumbers").forEach((span) => {
-        span.classList.remove("lose");
-    })
+    innerUsedNumbers.classList.remove("lose");
 
     if (inputNumber > maxNumber || inputNumber < minNumber) {
         innerMain.classList.add("mainError");
         innerSuggestionText.innerHTML = "il numero inserito e <strong>OUT OF RANGE !</strong>";
         innerSuggestionText.classList.add("error");
         innerAccuracyIndicator.classList.add("accuracyIndicatorError");
-        return -1;
+        return false;
     }
 
     innerResultDiv.classList.add("resultDivStandard");
@@ -154,30 +132,18 @@ function inputNumberManager() {
     innerAccuracyIndicator.classList.remove("accuracyIndicatorError");
     usedNumbers.push(inputNumber);
 
-    document.querySelector("#innerUsedNumbers").innerHTML = usedNumbers.map((n) => `<span>${n}</span>`).join(" - ");
+    innerUsedNumbers.innerHTML = usedNumbers.map((n) => `<span>${n}</span>`).join(" - ");
 
     if (inputNumber === generatedNumber) {
         showResult("win");
-        accuracyPropertyManager();
-        return;
-    }
-
-    if (inputNumber < generatedNumber) {
-        innerSuggestionText.innerHTML = "il numero che cerchi è <strong> maggiore di quello inserito <strong>";
+    } else if (!Number.isNaN(inputNumber)) {
+        innerSuggestionText.innerHTML = `il numero che cerchi è <strong> ${inputNumber < generatedNumber ? "maggiore" : "minore"} di quello inserito </strong>`;
         showResult("none");
-        accuracyPropertyManager();
-        return;
     }
-
-    if (inputNumber > generatedNumber) {
-        innerSuggestionText.innerHTML = "il numero che cerchi è <strong> minore di quello inserito <strong>";
-        showResult("none");
-        accuracyPropertyManager();
-        return;
-    }
+    return true;
 }
 
 function accuracyPropertyManager() {
-    JSaccuracy = Math.abs((((inputNumber - minNumber) / (generatedNumber - minNumber)) * 50));
-    innerAccuracyIndicator.style.setProperty("--accuracy", JSaccuracy + "%");
+    const accuracy = Math.abs((((inputNumber - minNumber) / (generatedNumber - minNumber)) * 50));
+    innerAccuracyIndicator.style.setProperty("--accuracy", accuracy + "%");
 }
